@@ -1,0 +1,13 @@
+server:
+  port: 8888
+
+spring:
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          # Point to the config-repo directory where configuration files are stored
+          search-locations: file:./config-repo
+

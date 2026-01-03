@@ -1,0 +1,26 @@
+# External configuration file for demo-dynamic-logger
+# Edit this file to change configuration
+# Then call: POST http://localhost:8080/actuator/refresh
+# The library will automatically reload the configuration!
+
+method-logger:
+  enabled: true
+  # Default logging configuration (used when rules don't specify values)
+  log-arguments: true
+  log-return-value: true
+  min-execution-time-ms: 0  # Log all methods regardless of execution time (0 = log everything)
+  max-return-size: -1
+  mask-sensitive-fields: false
+  
+  # Define rules for specific packages, classes, or methods
+  rules:
+    - pattern: com.example.demodynamiclogger.service.*
+      log-arguments: true
+      log-return-value: true
+      min-execution-time-ms: 0
+    - pattern: com.example.demodynamiclogger.dao.UserDao.findUserDetails
+      log-arguments: true
+      log-return-value: true
+      min-execution-time-ms: 0
+
+
